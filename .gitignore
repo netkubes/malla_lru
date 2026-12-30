@@ -1,0 +1,12 @@
+/_build/
+/deps/
+/doc/
+/cover/
+*.ez
+*.beam
+erl_crash.dump
+.elixir_ls/
+/priv/plts/
+.claude/
+/mix.lock
+*.tar
