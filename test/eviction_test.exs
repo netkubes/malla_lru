@@ -22,16 +22,17 @@ defmodule MallaLru.EvictionTest do
         touch_interval: 0,
         check_interval: 80
       ],
+      # The binaries alone go over 80 % of this: the size of the tables depends on the machine
       malla_lru: [
         name: :binary_tracked,
-        memory: 900 * 1024,
+        memory: 780 * 1024,
         factor: 0.8,
         track_binaries: true,
         check_interval: 5_000
       ],
       malla_lru: [
         name: :binary_untracked,
-        memory: 900 * 1024,
+        memory: 780 * 1024,
         factor: 0.8,
         track_binaries: false,
         check_interval: 5_000

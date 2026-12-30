@@ -41,6 +41,8 @@ defmodule MallaLru.LimitsTest do
   defp assert_consistent(opts) do
     {store, shards, index} = MallaLru.get_ets(opts)
     meta = MallaLru.get_meta!(opts)
+    # A sweep between two reads of the tables would remove what expires meanwhile
+    :sys.suspend(meta.pid)
     rows = :ets.tab2list(store)
 
     assert :atomics.get(meta.bytes, 1) == Enum.sum(for row <- rows, do: elem(row, 6))
@@ -55,6 +57,7 @@ defmodule MallaLru.LimitsTest do
     indexed = for {{idx, key, _hash}} <- :ets.tab2list(index), do: {idx, key}
     expected = for row <- rows, idx <- elem(row, 5), do: {idx, elem(row, 0)}
     assert Enum.sort(indexed) == Enum.sort(expected)
+    :sys.resume(meta.pid)
   end
 
   for policy <- [:lru, :sampled_lru] do
