@@ -49,7 +49,8 @@ defmodule MyApp.Catalog do
 
   def catalog_changed, do: lru_del_index(:items)
 
-  defp load_from_db(id), do: {:ok, %{id: id}}
+  defp load_from_db(id) when is_integer(id), do: {:ok, %{id: id}}
+  defp load_from_db(_id), do: {:error, :not_found}
 end
 ```
 
